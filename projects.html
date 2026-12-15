@@ -24,7 +24,8 @@
     <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
             <a class="logo" href="index.html">
-                MP<span>.</span>
+                <img src="assets/images/dirpyengine-emu.png" alt="" width="16" height="24">
+                Matthew Pennington
             </a>
 
             <button
@@ -42,8 +43,8 @@
             <ul class="nav-links" id="navigation-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="index.html#about">About</a></li>
+                <li><a href="projects.html" aria-current="page">Projects</a></li>
                 <li><a href="index.html#skills">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
                 <li>
                     <a
@@ -58,157 +59,183 @@
         </nav>
     </header>
 
-   <main>
-    <section class="projects-page-header">
-        <div class="container">
-            <p class="section-label">My work</p>
+    <main class="container">
+        <div class="page-heading">
             <h1>Projects</h1>
+            <p>Software development, cybersecurity and university projects I have designed and developed.</p>
+        </div>
 
-            <p class="projects-introduction">
-                A collection of software development, cybersecurity and
-                university projects I have designed and developed.
+        <section class="project" id="dirpyengine">
+            <div class="project-heading">
+                <img class="project-logo" src="assets/images/dirpyengine-emu.png" alt="" width="16" height="24">
+
+                <div>
+                    <h2>DirpyEngine</h2>
+                    <p class="project-type">Python desktop application</p>
+                    <p class="project-summary">A desktop pixel art and animation studio, growing into a complete 2D game maker.</p>
+                </div>
+            </div>
+
+            <div class="project-images">
+                <img src="assets/images/dirpyengine-skateboard.png" alt="DirpyEngine's pixel editor showing a 17-frame skateboard animation with layers and colour tools" class="wide" width="1918" height="1010">
+                <img src="assets/images/dirpyengine-home.png" alt="DirpyEngine home screen with the emu logo and buttons to open, start new, use a template, change options or view the gallery" width="996" height="535">
+                <img src="assets/images/dirpyengine-mastersword.png" alt="DirpyEngine editing a 256 by 256 pixel scene of a sword in a beam of light under a starry sky" width="1919" height="1031">
+            </div>
+
+            <div class="project-information">
+                <div>
+                    <h3>About the project</h3>
+
+                    <p>
+                        DirpyEngine is inspired by 8-bit and 16-bit classics
+                        like Pokémon Red and EarthBound. The aim is to let
+                        someone draw artwork, build maps and play the finished
+                        game in a single app. The first stage, the pixel art
+                        editor, is working today. Every colour follows the
+                        SNES's 15-bit colour model, so artwork has an authentic
+                        retro look.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Tools used</h3>
+
+                    <p>Python, PySide6 (Qt), pytest, zlib, JSON</p>
+                </div>
+
+                <div>
+                    <h3>Key features</h3>
+
+                    <ul class="feature-list">
+                        <li><strong>Drawing tools:</strong> pencil, shapes, fill, dither, mirror drawing, lasso and magic wand</li>
+                        <li><strong>Animation:</strong> up to 256 frames, onion skinning and a live preview that pops out into its own window</li>
+                        <li><strong>Layers:</strong> up to 16, with opacity, transparency lock and static backgrounds shared across frames</li>
+                        <li><strong>Colour Studio:</strong> generates hue-shifted shades and matching colour harmonies</li>
+                        <li><strong>Templates:</strong> 8-direction walking characters, items and 48-tile map sets</li>
+                        <li><strong>Flexible workspace:</strong> tabbed files, dockable panels, an artwork gallery and recent files</li>
+                        <li><strong>PNG import and export,</strong> including sprite sheets</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Technical highlights</h3>
+
+                    <ul class="feature-list">
+                        <li>Custom compressed file format (<code>.dpa</code>) that stores layers, frames, palettes and animations</li>
+                        <li>Crash-safe saving, and clear error messages for damaged files</li>
+                        <li>Undo and redo for drawing, palette, frame and layer changes</li>
+                        <li>Core logic kept separate from the interface, backed by more than 550 automated tests</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>My role</h3>
+
+                    <p>
+                        Product design, feature direction, code review and
+                        playtesting, using an AI-assisted development workflow.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Status: in active development (v0.0.1)</h3>
+
+                    <ul class="status-list">
+                        <li><span class="done">Working</span> Pixel art editor</li>
+                        <li><span>Planned</span> Map editor with layers and collision</li>
+                        <li><span>Planned</span> Playable game runtime with movement, dialogue and events</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="project-links">
+                <a href="https://github.com/MatthewP101/PixelArt_GameEngine" target="_blank" rel="noopener">View on GitHub</a>
+                <span>MIT licence</span>
             </p>
-        </div>
-    </section>
+        </section>
 
-    <section class="project-detail">
-        <div class="container">
-            <div class="project-detail-heading">
-                <p class="project-type">Python desktop application</p>
-                <h2>AluShapes Die Management System</h2>
-
-                <p>
-                    A workplace application designed to help staff search,
-                    update and manage hundreds of aluminium dies without
-                    relying on a difficult spreadsheet.
-                </p>
+        <section class="project" id="alushapes">
+            <div class="project-heading">
+                <div>
+                    <h2>AluShapes Die Management System</h2>
+                    <p class="project-type">Python desktop application</p>
+                    <p class="project-summary">A workplace application designed to help staff search, update and manage hundreds of aluminium dies without relying on a difficult spreadsheet.</p>
+                </div>
             </div>
 
             <div class="project-images">
-                <img src="assets/images/Screenshot 2026-08-16 105906.png" alt="AluShapes main interface" class="project-image">
-
-                <img src="assets/images/Screenshot 2026-08-16 110605.png" alt="AluShapes die results" class="project-image">
+                <img src="assets/images/Screenshot 2026-08-16 105906.png" alt="AluShapes main interface" width="1467" height="768">
+                <img src="assets/images/Screenshot 2026-08-16 110605.png" alt="AluShapes die results" width="1464" height="768">
             </div>
 
             <div class="project-information">
                 <div>
                     <h3>About the project</h3>
-
-                    <p>
-                        The application provides a simple interface for finding
-                        die locations, checking their current status and
-                        updating workplace records. It was created to make an
-                        existing spreadsheet system easier for staff to use.
-                    </p>
+                    <p>The application provides a simple interface for finding die locations, checking their current status and updating workplace records. It was created to make an existing spreadsheet system easier for staff to use, and is deployed at AluShapes.</p>
                 </div>
 
                 <div>
                     <h3>Tools used</h3>
-
-                    <ul class="project-tech">
-                        <li>Python</li>
-                        <li>Desktop UI</li>
-                        <li>Excel</li>
-                        <li>PyInstaller</li>
-                        <li>GitHub</li>
-                    </ul>
+                    <p>Python, Desktop UI, Excel, PyInstaller, GitHub</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="project-detail project-detail-alt">
-        <div class="container">
-            <div class="project-detail-heading">
-                <p class="project-type">Flutter mobile application</p>
-                <h2>Quarie Cards</h2>
-
-                <p>
-                    A mobile card trading application created for Macquarie
-                    University students, allowing users to create accounts,
-                    upload cards and manage their collections.
-                </p>
+        <section class="project" id="quarie-cards">
+            <div class="project-heading">
+                <div>
+                    <h2>Quarie Cards</h2>
+                    <p class="project-type">Flutter mobile application</p>
+                    <p class="project-summary">A mobile card trading application created for Macquarie University students, allowing users to create accounts, upload cards and manage their collections.</p>
+                </div>
             </div>
 
-            <div class="project-images">
-                <img src="assets/images/Screenshot 2026-08-16 110751.png" alt="Quarie Cards - collection list" class="project-image">
-
-                <img src="assets/images/Screenshot 2026-08-16 110712.png" alt="Quarie Cards - add card form" class="project-image">
+            <div class="project-images project-images-phone">
+                <img src="assets/images/Screenshot 2026-08-16 110712.png" alt="Quarie Cards login screen" width="299" height="670">
+                <img src="assets/images/Screenshot 2026-08-16 110751.png" alt="Quarie Cards collection list" width="297" height="673">
+                <img src="assets/images/Screenshot 2026-08-16 110845.png" alt="Quarie Cards add card form" width="299" height="671">
             </div>
 
             <div class="project-information">
                 <div>
                     <h3>About the project</h3>
-
-                    <p>
-                        Quarie Cards includes authentication, cloud data,
-                        image selection, CRUD operations, navigation and
-                        automated testing. The application was designed and
-                        developed as a complete university mobile project.
-                    </p>
+                    <p>Quarie Cards includes authentication, cloud data, image selection, CRUD operations, navigation and automated testing. The application was designed and developed as a complete university mobile project.</p>
                 </div>
 
                 <div>
                     <h3>Tools used</h3>
-
-                    <ul class="project-tech">
-                        <li>Flutter</li>
-                        <li>Dart</li>
-                        <li>Firebase Auth</li>
-                        <li>Cloud Firestore</li>
-                        <li>Git</li>
-                    </ul>
+                    <p>Flutter, Dart, Firebase Auth, Cloud Firestore, Git</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="project-detail">
-        <div class="container">
-            <div class="project-detail-heading">
-                <p class="project-type">Machine-learning security</p>
-                <h2>Membership Inference Analysis</h2>
-
-                <p>
-                    A cybersecurity research project investigating whether
-                    machine-learning models reveal information about the data
-                    used during their training.
-                </p>
+        <section class="project" id="membership-inference">
+            <div class="project-heading">
+                <div>
+                    <h2>Membership Inference Analysis</h2>
+                    <p class="project-type">Machine-learning security</p>
+                    <p class="project-summary">An industry project through Macquarie University's PACE program, investigating whether machine-learning models reveal information about the data used during their training.</p>
+                </div>
             </div>
 
-            <div class="project-images">
-                <img src="assets/images/download (2).png" alt="ROC AUC across shadow model counts" class="project-image">
-
-                <img src="assets/images/download (1).png" alt="Membership inference confusion matrix" class="project-image">
+            <div class="project-images project-images-charts">
+                <img src="assets/images/download (2).png" alt="Line chart of ROC AUC across shadow model counts" width="584" height="455">
+                <img src="assets/images/download (1).png" alt="Membership inference attack confusion matrix" width="605" height="455">
             </div>
 
             <div class="project-information">
                 <div>
                     <h3>About the project</h3>
-
-                    <p>
-                        The project used target models, shadow models and
-                        logistic regression to test membership inference
-                        attacks. Results were evaluated using accuracy,
-                        confusion matrices, ROC curves and AUC scores.
-                    </p>
+                    <p>The project used target models, shadow models and logistic regression to test membership inference attacks. Results were evaluated using accuracy, confusion matrices, ROC curves and AUC scores.</p>
                 </div>
 
                 <div>
                     <h3>Tools used</h3>
-
-                    <ul class="project-tech">
-                        <li>Python</li>
-                        <li>TensorFlow</li>
-                        <li>Scikit-learn</li>
-                        <li>Pandas</li>
-                        <li>Matplotlib</li>
-                    </ul>
+                    <p>Python, TensorFlow, Scikit-learn, Pandas, Matplotlib</p>
                 </div>
             </div>
-        </div>
-    </section>
-</main>
+        </section>
+    </main>
 
     <footer class="site-footer">
         <div class="container footer-content">
@@ -216,7 +243,7 @@
                 © <span id="current-year"></span> Matthew Pennington
             </p>
 
-            <a href="index.html">Return home ↑</a>
+            <a href="index.html">Home</a>
         </div>
     </footer>
 </body>

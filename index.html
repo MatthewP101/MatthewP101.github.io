@@ -3,11 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="Cybersecurity portfolio of Matthew Pennington, featuring security, Python, Flutter and software development projects.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
-    <meta name="Matthew Pennington Resume" content="Content bio here later">
+    <meta name="description"
+        content="Portfolio of Matthew Pennington, a Bachelor of Cyber Security graduate building desktop, mobile and security projects in Python and Flutter.">
 
     <title>Matthew Pennington | Cybersecurity & Software Development</title>
 
@@ -21,8 +20,9 @@
 <body>
     <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
-            <a class="logo" href="#home" aria-label="Matthew Pennington home">
-                MP<span>.</span>
+            <a class="logo" href="#home">
+                <img src="assets/images/dirpyengine-emu.png" alt="" width="16" height="24">
+                Matthew Pennington
             </a>
             <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false"
                 aria-controls="navigation-links">
@@ -34,8 +34,8 @@
             <ul class="nav-links" id="navigation-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
                 <li><a href="projects.html">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="Matthew-Pennington-Resume.pdf" target="_blank" rel="noopener"
                         aria-label="Résumé">Résumé</a></li>
@@ -43,262 +43,213 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero reveal" id="home">
-            <div class="container hero-shell">
-                <div class="hero-content reveal">
-                    <p class="eyebrow">
-                        Security-minded developer
-                    </p>
+    <main class="container">
+        <section class="intro" id="home">
+            <div>
+                <h1>Matthew Pennington</h1>
 
-                    <h1>
-                        <span>Matthew</span><br>
-                        Pennington.
-                    </h1>
+                <p>
+                    I'm a cybersecurity and software development graduate
+                    based in NSW. I build desktop tools, mobile apps and
+                    security projects, mostly in Python and Flutter.
+                </p>
 
-                    <p class="hero-summary">
-                        I build practical software that sits between security, usability, and real-world problem solving.
-                        Python, Flutter, cloud tools, and thoughtful automation are my usual toolkit.
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="button button-primary" href="projects.html">
-                            View my projects
-                        </a>
-
-                        <a class="button button-secondary" href="Matthew-Pennington-Resume.pdf" target="_blank"
-                            rel="noopener">
-                            View résumé
-                        </a>
-                    </div>
-
-                    <div class="quick-links" aria-label="Profile links">
-                        <a href="https://github.com/MatthewP101" target="_blank" rel="noopener">
-                            GitHub
-                        </a>
-
-                        <a href="https://linkedin.com/in/matthew-pennington-b09b14423/" target="_blank" rel="noopener"
-                            aria-label="LinkedIn profile">
-                            LinkedIn
-                        </a>
-                    </div>
+                <div class="intro-links">
+                    <a class="button" href="projects.html">See my projects</a>
+                    <a href="Matthew-Pennington-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+                    <a href="https://github.com/MatthewP101" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://linkedin.com/in/matthew-pennington-b09b14423/" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
-
-                <aside class="hero-aside reveal" aria-label="Quick profile overview">
-                    <div class="mini-panel reveal">
-                        <small>Focus</small>
-                        <strong>Secure systems</strong>
-                    </div>
-                    <div class="mini-panel reveal">
-                        <small>Current</small>
-                        <strong>4th year</strong>
-                    </div>
-                    <div class="mini-panel reveal">
-                        <small>Building</small>
-                        <strong>Useful tools</strong>
-                    </div>
-                </aside>
             </div>
+
+            <figure class="intro-art">
+                <img src="assets/images/skateboard-64.png" alt="Pixel art of a large brown rock with a door and windows, beside a road" width="64" height="64">
+                <figcaption>
+                    A 64 × 64 frame from a skateboard animation made in
+                    <a href="projects.html#dirpyengine">DirpyEngine</a>.
+                </figcaption>
+            </figure>
         </section>
-        <section class="section reveal" id="about">
-            <div class="container two-column">
-                <div>
-                    <p class="section-label">About me</p>
 
-                    <h2>
-                        I like building software that makes complexity feel simple.
-                    </h2>
-                </div>
+        <section class="home-section" id="about">
+            <h2>About</h2>
 
-                <div class="about-copy">
+            <div class="about-grid">
+                <div class="prose">
                     <p>
-                        I’m a cybersecurity and software development student with a practical streak: I enjoy designing tools,
-                        apps, and workflows that solve real problems without making people wrestle with the technology.
+                        I finished a Bachelor of Cyber Security at Macquarie
+                        University in December 2026. During the degree I
+                        completed an industry project on membership inference
+                        attacks through the PACE program, and earned a High
+                        Distinction in Computer Networks.
                     </p>
 
                     <p>
-                        Some of my best work happens when I combine clean product thinking with technical depth—whether that’s
-                        a desktop tool for streamlining admin work, a secure mobile app, or a security project that explores how
-                        systems leak information. I’m especially interested in secure software development, automation, and
-                        building things that are useful first and impressive second.
+                        I enjoy making tools that solve a real problem for the
+                        people using them. One of those is the die management
+                        app I built for AluShapes, where I also work, which
+                        gives staff an easier way into a complicated
+                        spreadsheet.
                     </p>
                 </div>
-            </div>
-        </section>
-        <section class="section section-alt reveal" id="skills">
-            <div class="container">
-                <p class="section-label">Technical skills</p>
 
-                <h2>
-                    Tools and technologies I work with.
-                </h2>
-
-                <div class="skills-grid">
-                    <article class="skill-card reveal">
-                        <h3>Programming</h3>
-
-                        <ul class="tag-list">
-                            <li>Python</li>
-                            <li>Dart</li>
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>SQL</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <h3>Cybersecurity</h3>
-
-                        <ul class="tag-list">
-                            <li>Kali Linux</li>
-                            <li>Network Security</li>
-                            <li>Risk Analysis</li>
-                            <li>Offensive Security</li>
-                            <li>Secure Development</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <h3>Development</h3>
-
-                        <ul class="tag-list">
-                            <li>Flutter</li>
-                            <li>Firebase</li>
-                            <li>Git</li>
-                            <li>GitHub</li>
-                            <li>VS Code</li>
-                            <li>PyInstaller</li>
-                        </ul>
-                    </article>
-                </div>
+                <dl class="panel facts">
+                    <div>
+                        <dt>Degree</dt>
+                        <dd>Bachelor of Cyber Security, Macquarie University</dd>
+                    </div>
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Sydney and Central Coast, NSW</dd>
+                    </div>
+                    <div>
+                        <dt>Looking for</dt>
+                        <dd>Graduate and junior roles in cybersecurity and software development</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
-        <section class="section reveal" id="projects">
-            <div class="container">
-                <p class="section-label">Selected work</p>
-
+        <section class="home-section" id="projects">
+            <div class="section-heading">
                 <h2>Projects</h2>
+                <a href="projects.html">All project details</a>
+            </div>
 
-                <div class="projects-grid">
-                    <article class="project-card reveal">
-                        <div class="project-number">01</div>
+            <div class="work-list">
+                <article class="work-item">
+                    <div class="work-media">
+                        <img src="assets/images/dirpyengine-skateboard.png" alt="DirpyEngine pixel editor with a skateboard animation open" width="1918" height="1010">
+                    </div>
 
-                        <div class="project-content">
-                            <p class="project-type">
-                                Python desktop application
-                            </p>
+                    <div class="work-text">
+                        <h3><a href="projects.html#dirpyengine">DirpyEngine</a></h3>
+                        <p class="project-type">Python desktop application</p>
+                        <p>A desktop pixel art and animation studio, growing into a complete 2D game maker. It has layers, frame-by-frame animation and SNES-style colour tools.</p>
+                        <p class="tools">Python, PySide6 (Qt), pytest</p>
+                    </div>
+                </article>
 
-                            <h3>AluShapes Die Management System</h3>
+                <article class="work-item">
+                    <div class="work-media">
+                        <img src="assets/images/Screenshot 2026-08-16 110605.png" alt="AluShapes die search results" width="1464" height="768">
+                    </div>
 
-                            <p>
-                                A workplace desktop application that allows
-                                staff to search, update and manage hundreds of
-                                aluminium dies without relying on a complex
-                                spreadsheet.
-                            </p>
+                    <div class="work-text">
+                        <h3><a href="projects.html#alushapes">AluShapes Die Management System</a></h3>
+                        <p class="project-type">Python desktop application</p>
+                        <p>An inventory status and location system for hundreds of aluminium dies. It reads and updates a shared Excel spreadsheet, and is deployed at AluShapes for staff to use.</p>
+                        <p class="tools">Python, Excel, PyInstaller</p>
+                    </div>
+                </article>
 
-                            <ul class="project-tech">
-                                <li>Python</li>
-                                <li>Desktop UI</li>
-                                <li>Excel data</li>
-                                <li>PyInstaller</li>
-                            </ul>
+                <article class="work-item">
+                    <div class="work-media work-media-phones">
+                        <img src="assets/images/Screenshot 2026-08-16 110712.png" alt="Quarie Cards login screen" width="299" height="670">
+                        <img src="assets/images/Screenshot 2026-08-16 110751.png" alt="Quarie Cards collection list" width="297" height="673">
+                        <img src="assets/images/Screenshot 2026-08-16 110845.png" alt="Quarie Cards add card form" width="299" height="671">
+                    </div>
 
-                            <a class="text-link" href="https://github.com/MatthewP101/AluShapes" target="_blank"
-                                rel="noopener">
-                                View more →
-                            </a>
-                        </div>
-                    </article>
+                    <div class="work-text">
+                        <h3><a href="projects.html#quarie-cards">Quarie Cards</a></h3>
+                        <p class="project-type">Flutter mobile application</p>
+                        <p>A card trading app for Macquarie University students. Users sign in, post photos of their cards and request trades.</p>
+                        <p class="tools">Flutter, Dart, Firebase Auth, Cloud Firestore</p>
+                    </div>
+                </article>
 
-                    <article class="project-card reveal">
-                        <div class="project-number">02</div>
+                <article class="work-item">
+                    <div class="work-media work-media-chart">
+                        <img src="assets/images/download (2).png" alt="Line chart of ROC AUC against number of shadow models" width="584" height="455">
+                    </div>
 
-                        <div class="project-content">
-                            <p class="project-type">
-                                Flutter mobile application
-                            </p>
+                    <div class="work-text">
+                        <h3><a href="projects.html#membership-inference">Membership Inference Analysis</a></h3>
+                        <p class="project-type">Machine-learning security</p>
+                        <p>An industry project through Macquarie's PACE program, testing whether a trained model gives away which data it was trained on. I compared attack performance across different numbers of shadow models.</p>
+                        <p class="tools">Python, TensorFlow, Scikit-learn</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                            <h3>Quarie Cards</h3>
+        <section class="home-section" id="skills">
+            <h2>Skills</h2>
 
-                            <p>
-                                A university card trading application with
-                                account authentication, Firestore data,
-                                image uploads, CRUD operations and automated
-                                testing.
-                            </p>
+            <div class="panel skills">
+                <div>
+                    <h3>Programming</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>Dart</li>
+                        <li>Java</li>
+                        <li>SQL</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                </div>
 
-                            <ul class="project-tech">
-                                <li>Flutter</li>
-                                <li>Dart</li>
-                                <li>Firebase Auth</li>
-                                <li>Cloud Firestore</li>
-                            </ul>
+                <div>
+                    <h3>Cybersecurity</h3>
+                    <ul>
+                        <li>Kali Linux</li>
+                        <li>SSH</li>
+                        <li>Network analysis</li>
+                        <li>Offensive and defensive testing</li>
+                        <li>Digital forensics</li>
+                        <li>Applied cryptography</li>
+                    </ul>
+                </div>
 
-                            <a class="text-link" href="https://github.com/MatthewP101" target="_blank" rel="noopener">
-                                View more →
-                            </a>
-                        </div>
-                    </article>
+                <div>
+                    <h3>Tools</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>Flutter</li>
+                        <li>Firebase</li>
+                        <li>PyInstaller</li>
+                        <li>Virtual machines</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
 
-                    <article class="project-card reveal">
-                        <div class="project-number">03</div>
-
-                        <div class="project-content">
-                            <p class="project-type">
-                                Machine-learning security
-                            </p>
-
-                            <h3>Membership Inference Analysis</h3>
-
-                            <p>
-                                A privacy security project investigating
-                                membership inference attacks against a neural
-                                network using shadow models, logistic
-                                regression, ROC curves and AUC evaluation.
-                            </p>
-
-                            <ul class="project-tech">
-                                <li>Python</li>
-                                <li>TensorFlow</li>
-                                <li>Scikit-learn</li>
-                                <li>Data analysis</li>
-                            </ul>
-
-                            <a class="text-link" href="https://github.com/MatthewP101" target="_blank" rel="noopener">
-                                View more →
-                            </a>
-                        </div>
-                    </article>
+                <div>
+                    <h3>Data and machine learning</h3>
+                    <ul>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                        <li>Keras</li>
+                        <li>TensorFlow</li>
+                        <li>Scikit-learn</li>
+                        <li>ROC/AUC analysis</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section class="section contact-section reveal" id="contact">
-            <div class="container contact-card reveal">
-                <div>
-                    <p class="section-label">Contact</p>
+        <section class="home-section" id="contact">
+            <h2>Contact</h2>
 
-                    <h2>Let’s connect.</h2>
+            <div class="panel contact">
+                <p>
+                    I'm looking for graduate and junior roles in cybersecurity
+                    and software development.
+                </p>
 
-                    <p>
-                        I am interested in graduate, internship and junior
-                        opportunities across cybersecurity and software
-                        development.
-                    </p>
-                </div>
-
-                <div class="contact-actions">
-                    <a class="button button-primary" href="mailto:matthew.penngton101@gmail.com">
-                        Email me
-                    </a>
-
-                    <a class="button button-secondary" href="https://github.com/MatthewP101" target="_blank"
-                        rel="noopener">
-                        GitHub profile
-                    </a>
-                </div>
+                <dl class="facts">
+                    <div>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:matthew.pennington101@gmail.com">matthew.pennington101@gmail.com</a></dd>
+                    </div>
+                    <div>
+                        <dt>LinkedIn</dt>
+                        <dd><a href="https://linkedin.com/in/matthew-pennington-b09b14423/" target="_blank" rel="noopener">matthew-pennington</a></dd>
+                    </div>
+                    <div>
+                        <dt>GitHub</dt>
+                        <dd><a href="https://github.com/MatthewP101" target="_blank" rel="noopener">MatthewP101</a></dd>
+                    </div>
+                </dl>
             </div>
         </section>
     </main>
@@ -308,7 +259,7 @@
                 © <span id="current-year"></span> Matthew Pennington
             </p>
 
-            <a href="#home">Back to top ↑</a>
+            <a href="#home">Back to top</a>
         </div>
     </footer>
 </body>
