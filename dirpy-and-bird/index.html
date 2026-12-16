@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Dirpy and Bird: a small cybersecurity game by Matthew Pennington. Use real terminal commands to find Bird inside an ancient computer.">
+
+    <title>Dirpy and Bird | Matthew Pennington</title>
+
+    <link rel="icon" href="../assets/images/dirpyengine-emu.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="shell.js" defer></script>
+    <script src="levels.js" defer></script>
+    <script src="game.js" defer></script>
+</head>
+
+<body>
+    <main class="desktop" id="desktop" data-theme="meadow">
+        <div class="scene" id="scene"></div>
+        <div class="scene scene-next" id="scene-next"></div>
+
+        <div class="actors" aria-hidden="true">
+            <span class="sprite" data-sprite="cat" id="desk-cat" hidden></span>
+            <span class="sprite" data-sprite="bird" id="desk-bird"></span>
+            <span class="sprite" data-sprite="dirpy" id="desk-dirpy"></span>
+        </div>
+
+        <nav class="icons" aria-label="Desktop">
+            <a class="icon" href="../index.html"><span class="pic pic-globe"></span>Portfolio</a>
+            <button class="icon" type="button" data-open="goal"><span class="pic pic-folder"></span>Goal</button>
+            <button class="icon" type="button" data-open="commands"><span class="pic pic-folder"></span>Commands</button>
+            <button class="icon" type="button" data-open="terminal"><span class="pic pic-terminal"></span>Terminal</button>
+            <button class="icon" type="button" data-open="chat"><span class="pic pic-chat"></span>Chat</button>
+            <button class="icon" type="button" data-open="bin"><span class="pic pic-bin"></span>Bin</button>
+        </nav>
+
+        <section class="window" id="chat" aria-labelledby="chat-title">
+            <header class="title-bar">
+                <h2 id="chat-title">Chat</h2>
+                <button type="button" data-action="minimise" aria-label="Minimise chat">_</button>
+                <button type="button" data-action="close" aria-label="Close chat">x</button>
+            </header>
+            <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-label="Chat messages"></div>
+        </section>
+
+        <section class="window" id="terminal" aria-labelledby="terminal-title">
+            <header class="title-bar">
+                <h2 id="terminal-title">Terminal</h2>
+                <button type="button" data-action="minimise" aria-label="Minimise terminal">_</button>
+                <button type="button" data-action="maximise" aria-label="Maximise terminal">□</button>
+                <button type="button" data-action="close" aria-label="Close terminal">x</button>
+            </header>
+
+            <div class="menu-bar">
+                <button type="button" data-open="goal">Goal</button>
+                <button type="button" data-open="commands">Commands</button>
+                <button type="button" data-run="hint">Hint</button>
+                <button type="button" data-run="restart">Restart level</button>
+            </div>
+
+            <div class="screen" id="screen">
+                <div class="screen-scroll" id="screen-scroll">
+                    <div id="output" role="log" aria-label="Terminal output"></div>
+
+                    <form class="prompt-line" id="prompt-form">
+                        <label for="prompt-input" id="prompt"></label>
+                        <input id="prompt-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off"
+                            spellcheck="false" enterkeyhint="go" maxlength="200">
+                    </form>
+                </div>
+
+                <div class="screen-actors" aria-hidden="true">
+                    <span class="sprite" data-sprite="spirit" id="term-spirit" hidden></span>
+                    <span class="sprite" data-sprite="chest" id="term-chest" hidden></span>
+                    <span class="sprite" data-sprite="dirpy" id="term-dirpy"></span>
+                </div>
+            </div>
+
+            <div class="keys" id="keys" role="group" aria-label="Quick keys"></div>
+        </section>
+
+        <section class="window" id="info" aria-labelledby="info-title" hidden>
+            <header class="title-bar">
+                <h2 id="info-title"></h2>
+                <button type="button" data-action="close" aria-label="Close window">x</button>
+            </header>
+            <div class="info-body" id="info-body" tabindex="-1"></div>
+        </section>
+
+        <div class="start-menu" id="start-menu" hidden></div>
+
+        <footer class="taskbar">
+            <button class="task-button" type="button" id="start-button" aria-label="Start menu" aria-expanded="false"
+                aria-controls="start-menu"><span class="pic pic-start"></span></button>
+            <button class="task-button" type="button" data-run="hint" aria-label="Get a hint"><span class="pic pic-search"></span></button>
+            <button class="task-button" type="button" id="night-button" aria-label="Night mode" aria-pressed="false"><span class="pic pic-moon"></span></button>
+
+            <button class="task-title" type="button" id="task-title">Dirpy and Bird</button>
+
+            <div class="tray">
+                <span class="pic pic-network"></span>
+                <span class="clock">
+                    <span>12/3/4012</span>
+                    <span id="clock-time"></span>
+                </span>
+            </div>
+        </footer>
+
+        <section class="intro" id="intro" aria-label="Introduction">
+            <div class="intro-stage">
+                <div class="intro-actors" aria-hidden="true">
+                    <span class="sprite" data-sprite="bird"></span>
+                    <span class="sprite" data-sprite="dirpy"></span>
+                </div>
+
+                <div class="intro-box">
+                    <h1>Dirpy and Bird</h1>
+                    <p id="intro-text" aria-live="polite">A small game about finding your friend with a terminal. No experience needed.</p>
+                    <div class="intro-buttons" id="intro-buttons"></div>
+                </div>
+            </div>
+        </section>
+
+        <noscript>
+            <p class="no-script">Dirpy and Bird needs JavaScript. <a href="../index.html">Back to the portfolio</a></p>
+        </noscript>
+    </main>
+</body>
+
+</html>
