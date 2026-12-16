@@ -196,7 +196,11 @@ img {
 }
 
 .intro-art figcaption {
-    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 320px;
+    margin-top: 14px;
     color: var(--text-muted);
     font-size: 0.875rem;
 }
@@ -349,6 +353,126 @@ img {
 .contact > p {
     max-width: 30em;
     font-size: 1.05rem;
+}
+
+.intro-art .button {
+    flex: none;
+    font-size: 1rem;
+}
+
+/* Easter eggs: Whiskernel and Bird, from Dirpy and Bird, hiding on the homepage */
+
+.egg-spot {
+    position: relative;
+}
+
+/* Bird can run off the side without making the page wider */
+.site-footer {
+    overflow-x: clip;
+}
+
+.egg {
+    position: absolute;
+    bottom: 100%;
+    overflow: hidden;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.egg-sprite {
+    display: block;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    image-rendering: pixelated;
+}
+
+/* 16 x 14 cat at 3x, with only its ears and eyes showing over the panel */
+.egg-cat {
+    right: 28px;
+    width: 48px;
+    height: 42px;
+}
+
+.egg-cat .egg-sprite {
+    height: 42px;
+    background-image: url("dirpy-and-bird/art/cat.png");
+    transform: translateY(21px);
+    transition: transform 0.2s steps(4);
+}
+
+.egg-cat:hover .egg-sprite,
+.egg-cat:focus-visible .egg-sprite,
+.egg-cat.found .egg-sprite {
+    transform: none;
+}
+
+.egg-cat.found .egg-sprite {
+    background-position-x: -96px;
+}
+
+/* 8 x 8 bird at 3x, standing on the footer line */
+.egg-bird {
+    bottom: calc(100% + 25px);
+    left: 58%;
+    width: 44px;
+    height: 36px;
+    padding: 12px 10px 0;
+}
+
+.egg-bird .egg-sprite {
+    width: 24px;
+    height: 24px;
+    background-image: url("dirpy-and-bird/art/bird.png");
+}
+
+.egg-bird.found {
+    animation: bird-escapes 1.4s 0.9s linear forwards;
+}
+
+.egg-bird.found .egg-sprite {
+    animation: bird-runs 0.2s 0.9s steps(1) infinite;
+}
+
+@keyframes bird-escapes {
+    99% { opacity: 1; }
+    100% { transform: translateX(300px); opacity: 0; visibility: hidden; }
+}
+
+@keyframes bird-runs {
+    0% { background-position-x: -72px; }
+    50% { background-position-x: -96px; }
+}
+
+.egg-speech {
+    position: absolute;
+    right: 88px;
+    bottom: calc(100% + 8px);
+    padding: 4px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.egg-bird ~ .egg-speech {
+    right: auto;
+    bottom: calc(100% + 66px);
+    left: min(58%, 100% - 200px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .egg-cat .egg-sprite {
+        transition: none;
+    }
+
+    .egg-bird.found,
+    .egg-bird.found .egg-sprite {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+    }
 }
 
 /* Projects page */

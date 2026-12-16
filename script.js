@@ -66,3 +66,29 @@ if (sections.length && navLinks.length) {
     updateActiveLink();
     window.addEventListener("scroll", updateActiveLink, { passive: true });
 }
+
+// Easter eggs: click the hidden cat or Bird and they answer
+document.querySelectorAll(".egg").forEach((egg) => {
+    const speech = document.createElement("span");
+    speech.className = "egg-speech";
+    speech.setAttribute("role", "status");
+    speech.hidden = true;
+    egg.after(speech);
+
+    egg.addEventListener("click", () => {
+        if (egg.classList.contains("found")) {
+            return;
+        }
+        egg.classList.add("found");
+        speech.hidden = false;
+        speech.textContent = egg.dataset.says;
+
+        setTimeout(() => {
+            speech.hidden = true;
+            // The cat settles back down, but Bird has run off until the page is reloaded.
+            if (egg.classList.contains("egg-cat")) {
+                egg.classList.remove("found");
+            }
+        }, 2400);
+    });
+});
