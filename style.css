@@ -101,11 +101,24 @@ img {
     text-decoration: none;
 }
 
-/* 16 x 24 sprite at 2x */
-.logo img {
+/* Dirpy, 16 x 24 at 2x. Mostly still, with a slow breath now and then and a quick blink. */
+.logo-dirpy {
+    flex: none;
     width: 32px;
     height: 48px;
+    background: url("assets/images/dirpy-idle.png") 0 0 / 96px 48px no-repeat;
     image-rendering: pixelated;
+    animation: dirpy-idle 9s step-end infinite;
+}
+
+@keyframes dirpy-idle {
+    0% { background-position-x: 0; }
+    30% { background-position-x: -32px; }
+    42% { background-position-x: 0; }
+    70% { background-position-x: -32px; }
+    80% { background-position-x: 0; }
+    92% { background-position-x: -64px; }
+    93.5% { background-position-x: 0; }
 }
 
 .nav-links {
@@ -189,9 +202,10 @@ img {
 }
 
 /* 64 x 64 artwork, shown at whole-number scales so pixels stay square */
+/* 144 x 144 at 2x, so every pixel stays the same size */
 .intro-art img {
-    width: 320px;
-    height: 320px;
+    width: 288px;
+    height: 288px;
     image-rendering: pixelated;
 }
 
@@ -199,7 +213,7 @@ img {
     display: flex;
     align-items: center;
     gap: 14px;
-    max-width: 320px;
+    max-width: 288px;
     margin-top: 14px;
     color: var(--text-muted);
     font-size: 0.875rem;
@@ -746,8 +760,8 @@ code {
 
 @media (max-width: 580px) {
     .intro-art img {
-        width: 256px;
-        height: 256px;
+        width: min(288px, 100%);
+        height: auto;
     }
 
     .panel {
@@ -791,7 +805,8 @@ code {
     }
 
     .teaser-sprite,
-    .teaser-walker {
+    .teaser-walker,
+    .logo-dirpy {
         animation: none;
     }
 }
