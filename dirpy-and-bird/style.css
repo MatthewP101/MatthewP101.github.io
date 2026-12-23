@@ -267,7 +267,7 @@ a {
     max-height: calc(100% - var(--taskbar) - 110px);
 }
 
-/* Sits low so it doesn't cover Bird in the treetop */
+/* Sits low so it doesn't cover Bird up the tree */
 #info.low {
     top: auto;
     bottom: calc(var(--taskbar) + 16px);

@@ -15,10 +15,13 @@
     const isNode = typeof module !== "undefined" && module.exports;
     const { HOME, isInside, plainText } = isNode ? require("./shell.js") : root.DirpyShell;
 
+    const VILLAGE = `${HOME}/.village`;
+    const GRAVEYARD = `${VILLAGE}/graveyard`;
+    const SHOP = `${VILLAGE}/shop`;
+    const FOG = `${SHOP}/back_door`;
     const WOODS = `${HOME}/.woods`;
-    const THORNS = `${WOODS}/thorn_bush`;
-    const FOG = `${WOODS}/mossy_log/fog`;
     const OAK = `${WOODS}/.deep/hollow_oak`;
+    const CABIN = `${OAK}/cabin`;
     const ROOTS = `${OAK}/roots`;
     const BURROW = `${ROOTS}/burrow`;
 
@@ -45,7 +48,7 @@
 
     const catInABox = {
         title: "Cat in a Box",
-        theme: "meadow",
+        theme: "ember",
         goal: "Find out what's in the box. Its name is the flag.",
         practised: "Listing a folder and reading a file. It's the first thing anyone does on an unfamiliar machine.",
         flag: "whiskernel",
@@ -69,8 +72,8 @@
             }
         },
         start: [
-            ["dirpy", "Hey!! Bird? Where are we?"],
-            ["bird", "Yup yup! Inside the relic! It's a playground!"],
+            ["dirpy", "Hey!! Bird? Where are we? Is that... a castle gate?"],
+            ["bird", "Yup yup! Inside the relic! It has a whole kingdom in it!"],
             ["bird", "I once found a cat... in a box!"],
             ["dirpy", "What box? Let me ls and see what's here."]
         ],
@@ -92,9 +95,9 @@
         },
         win: [
             ["cat", "Purrrr."],
-            ["bird", "Yup yup! Told you! Ooh, what's THAT?"],
+            ["bird", "Yup yup! Told you! Ooh, I smell bread! Bit-Bit bread!"],
             ["do", "birdRuns"],
-            ["system", "Bird ran off into the woods."],
+            ["system", "Bird ran off down the road to Bit-Bit Village."],
             ["dirpy", "Bird! Wait!!"]
         ]
     };
@@ -102,14 +105,14 @@
     /* ---------- level 2 ---------- */
 
     const intoTheWoods = {
-        title: "Into the Woods",
-        theme: "woods",
-        goal: "Follow Bird into the woods. The flag is the name of the place where you find them.",
+        title: "Bit-Bit Village",
+        theme: "meadow",
+        goal: "Follow Bird to Bit-Bit Village. The flag is the name of the place where you find them.",
         practised: "Moving around a file system, spotting hidden folders, and always knowing where you are.",
         flag: "hollow_oak",
         cwd: HOME,
         known: ["ls", "cat"],
-        history: ["cat chest.txt", "cd .woods", "cd mossy_log", "yup yup"],
+        history: ["cat chest.txt", "cd .village", "cd shop", "yup yup"],
         files: {
             ...SYSTEM,
             home: {
@@ -124,19 +127,22 @@
                     ].join("\n"),
                     "meow.txt": [
                         "Meow. Lost? Check pwd. It always knows where you are.",
-                        "Meow. The small loud one went into the woods.",
-                        "Meow. ls can't see the woods, because names that start with a dot are hidden.",
-                        "Meow. cd .woods"
+                        "Meow. The small loud one ran to Bit-Bit Village.",
+                        "Meow. ls can't see the village, because names that start with a dot are hidden.",
+                        "Meow. cd .village"
                     ].join("\n"),
+                    ".village": {
+                        "tracks.txt": "Tiny footprints, three toes each.\nThey go up to the graveyard gate, turn around very fast, and go into the shop.",
+                        "graveyard": {
+                            "spirit.txt": "BOO.\nThis is MY graveyard. The small loud one is not here.\nLeave, the way you came: cd .."
+                        },
+                        "shop": {
+                            "feather.txt": "A little orange feather on the counter, next to a lot of crumbs. Still warm!\nBit-Bit points at the back door. Past it the village ends, and a thick fog begins.\nEveryone who walks into the fog comes out somewhere else.",
+                            "bit.txt": "BIT BIT! Bit-Bit bread, fresh today.\nA small loud bird ate three loaves and ran out the back door.\nBit-Bit is not angry. Bit-Bit is impressed.",
+                            "back_door": {}
+                        }
+                    },
                     ".woods": {
-                        "tracks.txt": "Tiny footprints, three toes each.\nThey stop at the thorn bush, turn around, and go over the mossy log.",
-                        "thorn_bush": {
-                            "spirit.txt": "BOO.\nThis is MY bush. The small loud one is not here.\nLeave, the way you came: cd .."
-                        },
-                        "mossy_log": {
-                            "feather.txt": "A little orange feather. Still warm!\nThe fog ahead is thick. Everyone who walks in comes out somewhere else.",
-                            "fog": {}
-                        },
                         ".deep": {
                             "hollow_oak": {
                                 "sign.txt": "BIRD WAS HERE (yup yup)\nLost? This place has a name, and the name is your flag.\nAsk the relic where you are."
@@ -147,26 +153,26 @@
             }
         },
         start: [
-            ["dirpy", "Bird went that way, but I can only look and read. I need to be able to walk."],
+            ["dirpy", "Bird went down the road to the village, but I can only look and read. I need to be able to walk."],
             ["cat", "Meow. (Whiskernel nudges a chest towards you, and a note.)"]
         ],
         hints: [
             { done: (game) => game.did("chest"), nudge: "There's another chest. Chests hold new commands.", exact: "Type: cat chest.txt" },
-            { done: (game) => game.did("meow") || game.did("woods"), nudge: "Whiskernel left a note. Cats know things.", exact: "Type: cat meow.txt" },
-            { done: (game) => game.did("woods"), nudge: "The woods are hidden, so their name starts with a dot. cd walks you in.", exact: "Type: cd .woods" },
-            { done: (game) => game.did("log") || game.did("oak"), nudge: "Read the tracks. Which way did Bird go?", exact: "Type: cd ~/.woods/mossy_log" },
-            { done: (game) => game.did("oak"), nudge: "Bird went into the fog. Follow them.", exact: "Type: cd ~/.woods/mossy_log/fog" },
+            { done: (game) => game.did("meow") || game.did("village"), nudge: "Whiskernel left a note. Cats know things.", exact: "Type: cat meow.txt" },
+            { done: (game) => game.did("village"), nudge: "The village is hidden, so its name starts with a dot. cd walks you in.", exact: "Type: cd .village" },
+            { done: (game) => game.did("shop") || game.did("oak"), nudge: "Read the tracks. Which way did Bird go?", exact: "Type: cd ~/.village/shop" },
+            { done: (game) => game.did("oak"), nudge: "Bird went out the back door, into the fog. Follow them.", exact: "Type: cd ~/.village/shop/back_door" },
             { done: (game) => game.did("pwd"), nudge: "You're lost. What did the cat say always knows where you are?", exact: "Type: pwd" },
             { done: () => false, nudge: "The flag is the name of the place: the last part of what pwd printed.", exact: "Type: flag hollow_oak" }
         ],
         scene(cwd) {
-            if (isInside(cwd, THORNS)) {
-                return "thorns";
+            if (isInside(cwd, GRAVEYARD)) {
+                return "graveyard";
             }
-            if (isInside(cwd, `${WOODS}/.deep`)) {
-                return "oak";
+            if (isInside(cwd, WOODS)) {
+                return "well";
             }
-            return isInside(cwd, WOODS) ? "woods" : "home";
+            return isInside(cwd, VILLAGE) ? "village" : "gates";
         },
         // Out of the fog you don't know where you are until pwd tells you.
         isLost: (cwd, game) => cwd === OAK && !game.did("pwd"),
@@ -178,7 +184,7 @@
                 game.say("dirpy", "I can walk! Now, which way did Bird go?");
             }
             if (event.read.includes(`${HOME}/meow.txt`) && game.once("meow")) {
-                game.say("dirpy", "Hidden woods, with a dot in front. Sneaky.");
+                game.say("dirpy", "A hidden village, with a dot in front. Sneaky.");
             }
             if (event.to === event.from) {
                 if (event.command === "pwd" && event.to === OAK && game.once("pwd")) {
@@ -186,28 +192,28 @@
                 }
                 return;
             }
-            if (event.to === WOODS && game.once("woods")) {
-                game.say("dirpy", "It's dark in here. Look, tracks!");
+            if (event.to === VILLAGE && game.once("village")) {
+                game.say("dirpy", "Bit-Bit Village! It smells like bread. Look, tracks!");
             }
-            if (event.to === THORNS) {
+            if (event.to === GRAVEYARD) {
                 game.effect("spirit");
-                if (game.once("thorns")) {
-                    game.say("spirit", "WHO PECKS AT MY BUSH?");
+                if (game.once("graveyard")) {
+                    game.say("spirit", "WHO PECKS AT MY GRAVES?");
                     game.say("dirpy", "A spirit! Back out, back out! cd ..");
                 }
             }
-            if (event.to === `${WOODS}/mossy_log` && game.once("log")) {
-                game.say("bird", "(far away) Yup yup!");
+            if (event.to === SHOP && game.once("shop")) {
+                game.say("bird", "(far away, with its mouth full) Yup yup!");
             }
             if (event.to === OAK && game.once("oak")) {
-                game.say("dirpy", "Whoa, the fog spun me around. Where am I?");
+                game.say("dirpy", "Whoa, the fog spun me around. Trees everywhere, and a glowing fountain. Where am I?");
             }
         },
         win: [
             ["do", "birdPeeks"],
             ["bird", "You found me! Yup yup! Race you!"],
             ["do", "birdRuns"],
-            ["system", "Bird ran deeper into the woods."],
+            ["system", "Bird ran off past the fountain, deeper into the woods."],
             ["dirpy", "Not again!"]
         ]
     };
@@ -237,7 +243,7 @@
 
     const aLostNote = {
         title: "A Lost Note",
-        theme: "ember",
+        theme: "woods",
         goal: "Bird left a note somewhere around the oak. Find it, get it out, and work out what happened.",
         practised: "Searching for a file, moving and copying it, then filtering a long file for the one line that matters. Reading logs works the same way.",
         flag: "stuck_in_a_tree",
@@ -267,8 +273,13 @@
                                     "red.txt": "A red mushroom. It's looking at you.",
                                     "blue.txt": "A blue mushroom. It's looking at the red one."
                                 },
-                                "puddle": {
-                                    "reflection.txt": "A handsome emu with green eyes."
+                                "fountain": {
+                                    "reflection.txt": "A handsome emu with green eyes.",
+                                    "crystal.txt": "A green crystal floats above the fountain, humming. It hums the same tune as the relic."
+                                },
+                                "cabin": {
+                                    "door.txt": "A little cabin in the woods, covered in moss. The door is locked.\nA note is pinned to it: BACK SOON. DO NOT TOUCH MY POTIONS.",
+                                    "window.txt": "Through the window: shelves of bottles, a bubbling pot, and a broom leaning on its own."
                                 },
                                 "roots": {
                                     "boulder": BOULDER,
@@ -295,9 +306,12 @@
         ],
         scene(cwd, game) {
             if (game.won) {
-                return "treetop";
+                return "cabin-bird";
             }
-            return boulderInTheWay(game.shell) ? "oak" : "burrow";
+            if (isInside(cwd, CABIN)) {
+                return "cabin";
+            }
+            return boulderInTheWay(game.shell) ? "well" : "well-open";
         },
         guard(command, action, path, shell) {
             const node = shell.fs.get(path);
@@ -360,7 +374,7 @@
         },
         win: [
             ["do", "lookUp"],
-            ["bird", "(from very high up) Yup... yup?"],
+            ["bird", "(from very high up, by the cabin) Yup... yup?"],
             ["dirpy", "Hold on, Bird! I'm coming!"],
             ["cat", "Meow. (I get stuck up there all the time.)"],
             ["system", "To be continued in level 4..."]

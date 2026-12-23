@@ -312,7 +312,7 @@
     }
 
     function updateScene(instantly) {
-        showScene(level.scene ? level.scene(shell.cwd, game) : "home", instantly);
+        showScene(level.scene ? level.scene(shell.cwd, game) : "gates", instantly);
     }
 
     // The row of tappable commands, shown on phones.
@@ -843,7 +843,7 @@
     showTitle();
 
     // Load the scenery early so changing folder never shows a blank background.
-    ["home", "woods", "thorns", "oak", "burrow", "treetop"].forEach((name) => {
+    ["gates", "village", "graveyard", "well", "well-open", "cabin", "cabin-bird"].forEach((name) => {
         new Image().src = `art/scene-${name}${save.night ? "-night" : ""}.png`;
     });
 })();
