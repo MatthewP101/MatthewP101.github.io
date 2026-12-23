@@ -554,6 +554,59 @@ img {
     gap: 24px;
 }
 
+/* The teaser stage is the Wizard Tower scene. Sprites are sized and placed
+   in the scene's own pixels (256 x 144), so they scale with it and stay crisp. */
+.sprite-teaser {
+    margin-top: 16px;
+}
+
+.teaser-stage {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: url("assets/images/teaser/wizard-tower.png") center / 100% 100%;
+    image-rendering: pixelated;
+}
+
+.teaser-sprite {
+    position: absolute;
+    left: calc(var(--x) / 256 * 100%);
+    bottom: calc(var(--y) / 144 * 100%);
+    width: calc(var(--w) / 256 * 100cqw);
+    height: calc(var(--h) / 256 * 100cqw);
+    background-image: var(--sheet);
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    animation: teaser-frames calc(var(--n) / var(--fps) * 1s) steps(var(--n)) infinite;
+}
+
+@keyframes teaser-frames {
+    to { background-position-x: calc(var(--n) * var(--w) / 256 * -100cqw); }
+}
+
+/* the knight walks across the whole scene, about as fast as his feet move */
+.teaser-walker {
+    z-index: 1;
+    animation:
+        teaser-frames calc(var(--n) / var(--fps) * 1s) steps(var(--n)) infinite,
+        teaser-walk 10.5s linear infinite;
+}
+
+@keyframes teaser-walk {
+    from { left: calc(-40 / 256 * 100%); }
+    to { left: 100%; }
+}
+
+.sprite-teaser figcaption {
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
 .project-information {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
@@ -735,5 +788,10 @@ code {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .teaser-sprite,
+    .teaser-walker {
+        animation: none;
     }
 }

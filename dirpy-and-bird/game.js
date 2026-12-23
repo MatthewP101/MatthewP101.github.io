@@ -19,14 +19,16 @@
 
     /* ---------- saving ---------- */
 
-    const save = { level: 0, reached: 0, night: false };
+    // time is "day" or "night" once the player picks one with the button.
+    // Until then every scene shows at its own time of day.
+    const save = { level: 0, reached: 0, time: "" };
 
     try {
         const stored = JSON.parse(localStorage.getItem(SAVE_KEY)) || {};
         const levelNumber = (value) => (Number.isInteger(value) && value >= 0 && value < LEVELS.length ? value : 0);
         save.reached = levelNumber(stored.reached);
         save.level = Math.min(levelNumber(stored.level), save.reached);
-        save.night = stored.night === true;
+        save.time = ["day", "night"].includes(stored.time) ? stored.time : "";
     } catch {
         // Private browsing or a damaged save: just start fresh.
     }
@@ -121,8 +123,23 @@
     let sceneName = "";
     let sceneTimer = 0;
 
+    // The castle gates and the fountain glade look best by moonlight.
+    const NIGHT_SCENES = new Set(["gates", "well", "well-open"]);
+
+    function isNight(name) {
+        return save.time ? save.time === "night" : NIGHT_SCENES.has(name);
+    }
+
+    // The button shows the time of day of the scene on screen now.
+    function updateNightButton() {
+        const night = isNight(sceneName);
+        const button = $("night-button");
+        button.setAttribute("aria-pressed", String(night));
+        button.firstElementChild.className = `pic ${night ? "pic-sun" : "pic-moon"}`;
+    }
+
     function sceneImage(name) {
-        return `url("art/scene-${name}${save.night ? "-night" : ""}.png")`;
+        return `url("art/scene-${name}${isNight(name) ? "-night" : ""}.png")`;
     }
 
     function showScene(name, instantly) {
@@ -130,6 +147,7 @@
             return;
         }
         sceneName = name;
+        updateNightButton();
 
         const next = $("scene-next");
         clearTimeout(sceneTimer);
@@ -149,19 +167,16 @@
         }, 560);
     }
 
-    function setNight(isNight) {
-        save.night = isNight;
+    function setTime(time) {
+        save.time = time;
         storeSave();
-
-        const button = $("night-button");
-        button.setAttribute("aria-pressed", String(isNight));
-        button.firstElementChild.className = `pic ${isNight ? "pic-sun" : "pic-moon"}`;
 
         const name = sceneName;
         sceneName = "";
         if (name) {
             showScene(name, true);
         }
+        updateNightButton();
     }
 
     /* ---------- chat ---------- */
@@ -763,7 +778,7 @@
         }
     });
 
-    $("night-button").addEventListener("click", () => setNight(!save.night));
+    $("night-button").addEventListener("click", () => setTime(isNight(sceneName) ? "day" : "night"));
 
     $("task-title").addEventListener("click", () => {
         showWindow("chat");
@@ -838,12 +853,12 @@
         );
     }
 
-    setNight(save.night);
+    updateNightButton();
     setGameReachable(false);
     showTitle();
 
     // Load the scenery early so changing folder never shows a blank background.
     ["gates", "village", "graveyard", "well", "well-open", "cabin", "cabin-bird"].forEach((name) => {
-        new Image().src = `art/scene-${name}${save.night ? "-night" : ""}.png`;
+        new Image().src = `art/scene-${name}${isNight(name) ? "-night" : ""}.png`;
     });
 })();

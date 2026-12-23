@@ -99,9 +99,33 @@ a {
     image-rendering: pixelated;
 }
 
+/* The whole picture always shows. Whatever space is left at the sides
+   is filled with a soft, dim copy of the same scene. */
 .scene {
     position: absolute;
     inset: 0 0 var(--taskbar);
+    overflow: hidden;
+}
+
+.scene::before,
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+}
+
+.scene::before {
+    background-size: cover;
+    filter: blur(14px) brightness(0.55);
+    transform: scale(1.15);
+}
+
+.scene::after {
+    background-size: contain;
 }
 
 .scene-next {
@@ -130,7 +154,8 @@ a {
 
 .actors {
     position: absolute;
-    right: 28px;
+    /* stands on the picture itself, not on the dim sides of a wide screen */
+    right: max(28px, calc((100vw - (100vh - var(--taskbar)) * 16 / 9) / 2 + 28px));
     bottom: calc(var(--taskbar) + 10px);
     display: flex;
     align-items: flex-end;
@@ -737,10 +762,17 @@ a {
         touch-action: auto;
     }
 
+    /* phones show a thin strip of scenery, so it fills the width there */
     .scene {
         bottom: auto;
         height: 22%;
         background-position: center 85%;
+        background-size: cover;
+    }
+
+    .scene::before,
+    .scene::after {
+        content: none;
     }
 
     .actors {
